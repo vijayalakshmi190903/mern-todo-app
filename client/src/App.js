@@ -54,7 +54,7 @@ function App() {
   };
 
   const toggleComplete = (task) => {
-    fetch(`http://127.0.0.1:5000/tasks/${task._id}`, {
+    fetch(`http://https://mern-todo-app-h1i5.onrender.com/tasks/${task._id}`, {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",
