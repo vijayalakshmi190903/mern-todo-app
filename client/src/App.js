@@ -5,8 +5,10 @@ function App() {
   const [tasks, setTasks] = useState([]);
   const [input, setInput] = useState("");
 
+  const API_URL = "https://mern-todo-app-h1i5.onrender.com/tasks";
+
   useEffect(() => {
-    fetch("https://mern-todo-app-h1i5.onrender.com/tasks")
+    fetch(API_URL)
       .then((res) => res.json())
       .then((data) => setTasks(data));
   }, []);
@@ -14,7 +16,7 @@ function App() {
   const addTask = () => {
     if (!input.trim()) return;
 
-    fetch("https://mern-todo-app-h1i5.onrender.com/tasks"), {
+    fetch(API_URL, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -29,7 +31,7 @@ function App() {
   };
 
   const deleteTask = (id) => {
-    fetch(`https://mern-todo-app-h1i5.onrender.com/tasks/${id}`, {
+    fetch(`${API_URL}/${id}`, {
       method: "DELETE",
     }).then(() => {
       setTasks(tasks.filter((task) => task._id !== id));
@@ -40,7 +42,7 @@ function App() {
     const newText = prompt("Edit task:", task.text);
     if (!newText) return;
 
-    fetch(`https://mern-todo-app-h1i5.onrender.com/tasks/${task._id}`, {
+    fetch(`${API_URL}/${task._id}`, {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",
@@ -54,7 +56,7 @@ function App() {
   };
 
   const toggleComplete = (task) => {
-    fetch(`http://https://mern-todo-app-h1i5.onrender.com/tasks/${task._id}`, {
+    fetch(`${API_URL}/${task._id}`, {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",
