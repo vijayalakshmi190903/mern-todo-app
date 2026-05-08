@@ -6,7 +6,7 @@ function App() {
   const [input, setInput] = useState("");
 
   useEffect(() => {
-    fetch("http://127.0.0.1:5000/tasks")
+    fetch("https://mern-todo-app-h1i5.onrender.com/tasks")
       .then((res) => res.json())
       .then((data) => setTasks(data));
   }, []);
@@ -14,7 +14,7 @@ function App() {
   const addTask = () => {
     if (!input.trim()) return;
 
-    fetch("http://127.0.0.1:5000/tasks", {
+    fetch("https://mern-todo-app-h1i5.onrender.com/tasks"), {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -29,7 +29,7 @@ function App() {
   };
 
   const deleteTask = (id) => {
-    fetch(`http://127.0.0.1:5000/tasks/${id}`, {
+    fetch(`https://mern-todo-app-h1i5.onrender.com/tasks/${id}`, {
       method: "DELETE",
     }).then(() => {
       setTasks(tasks.filter((task) => task._id !== id));
@@ -40,7 +40,7 @@ function App() {
     const newText = prompt("Edit task:", task.text);
     if (!newText) return;
 
-    fetch(`http://127.0.0.1:5000/tasks/${task._id}`, {
+    fetch(`https://mern-todo-app-h1i5.onrender.com/tasks/${task._id}`, {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",
